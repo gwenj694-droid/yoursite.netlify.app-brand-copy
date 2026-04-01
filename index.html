@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Brand Copy Studio — NG Intelligence Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0F0D08;--surface:#181510;--surface2:#201D14;--surface3:#28241A;
+  --gold:#C9A84C;--gold-light:#E2C97E;--gold-dim:rgba(201,168,76,0.12);
+  --text:#F0EDE8;--muted:#888070;--border:rgba(201,168,76,0.15);
+  --green:#22C55E;--green-dim:rgba(34,197,94,0.12);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;max-width:660px;margin:0 auto;padding:0 0 60px}
+
+/* Header */
+.page-header{text-align:center;padding:40px 24px 32px}
+.agency-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,6vw,56px);font-weight:400;line-height:1.1;margin-bottom:14px}
+.page-title em{color:var(--gold);font-style:italic}
+.title-line{width:50px;height:1px;background:var(--gold);margin:14px auto 16px}
+.page-desc{font-size:14px;color:var(--muted);line-height:1.7;max-width:460px;margin:0 auto}
+
+/* Progress stepper */
+.stepper{display:flex;align-items:center;justify-content:center;padding:0 24px 28px;gap:0}
+.step{display:flex;align-items:center;gap:8px;cursor:pointer}
+.step-num{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--muted);transition:all 0.3s;flex-shrink:0}
+.step.active .step-num{background:var(--gold);border-color:var(--gold);color:#000}
+.step.done .step-num{background:var(--green-dim);border-color:var(--green);color:var(--green)}
+.step-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:600;transition:color 0.3s}
+.step.active .step-label{color:var(--gold)}
+.step-line{flex:1;height:1px;background:var(--border);margin:0 8px;min-width:20px}
+
+/* Form section */
+.form-section{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px;margin:0 20px 16px}
+.section-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.field-group{margin-bottom:18px}
+.field-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:7px}
+.required{color:var(--gold)}
+.field-input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:13px 15px;color:var(--text);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s}
+.field-input:focus{border-color:rgba(201,168,76,0.4)}
+.field-input::placeholder{color:var(--muted)}
+.field-select{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:13px 15px;color:var(--text);font-size:14px;font-family:'Inter',sans-serif;outline:none;cursor:pointer;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%23C9A84C' d='M5 6L0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.field-select option{background:#1A1810}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:480px){.two-col{grid-template-columns:1fr}}
+
+/* Tone pills */
+.tone-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.tone-pill{padding:7px 15px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted);transition:all 0.2s;font-family:'Inter',sans-serif}
+.tone-pill:hover{border-color:rgba(201,168,76,0.3);color:var(--text)}
+.tone-pill.active{background:var(--gold-dim);border-color:rgba(201,168,76,0.5);color:var(--gold)}
+
+/* Content type pills */
+.type-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.type-pill{padding:7px 15px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted);transition:all 0.2s;font-family:'Inter',sans-serif}
+.type-pill.active{background:var(--gold-dim);border-color:rgba(201,168,76,0.5);color:var(--gold)}
+
+/* Continue button */
+.continue-btn{display:block;width:calc(100% - 40px);margin:0 20px;background:var(--gold);color:#000;border:none;padding:16px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;transition:all 0.3s}
+.continue-btn:hover{background:var(--gold-light)}
+
+/* Step panels */
+.step-panel{display:none}
+.step-panel.active{display:block}
+
+/* Step 2 — Train Voice */
+.example-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 15px;margin-bottom:12px}
+.example-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.example-textarea{width:100%;background:transparent;border:none;color:var(--text);font-size:14px;font-family:'Inter',sans-serif;outline:none;resize:none;line-height:1.6;min-height:70px}
+.example-textarea::placeholder{color:var(--muted)}
+.add-example-btn{background:transparent;border:1px dashed var(--border);border-radius:10px;padding:12px;width:100%;color:var(--muted);font-size:13px;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;margin-bottom:16px}
+.add-example-btn:hover{border-color:rgba(201,168,76,0.3);color:var(--gold)}
+
+/* Step 3 — Generate */
+.generate-type-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.gen-type-card{background:var(--surface2);border:2px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;text-align:center;transition:all 0.2s}
+.gen-type-card:hover{border-color:rgba(201,168,76,0.3)}
+.gen-type-card.active{border-color:var(--gold);background:var(--gold-dim)}
+.gen-type-icon{font-size:24px;margin-bottom:8px}
+.gen-type-name{font-size:13px;font-weight:600}
+.gen-type-desc{font-size:11px;color:var(--muted);margin-top:3px}
+.platform-select-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.plat-btn{padding:7px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Inter',sans-serif;transition:all 0.2s}
+.plat-btn.active{background:var(--gold-dim);border-color:rgba(201,168,76,0.5);color:var(--gold)}
+
+/* Step 4 — Results */
+.results-intro{text-align:center;margin-bottom:24px}
+.results-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;margin-bottom:6px}
+.results-sub{font-size:13px;color:var(--muted)}
+.copy-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:14px}
+.copy-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.copy-type{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.copy-platform{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:3px 10px;font-size:11px;color:var(--muted)}
+.copy-text{font-size:14px;line-height:1.7;color:var(--text);margin-bottom:12px;padding:14px;background:var(--surface2);border-radius:10px;border-left:2px solid var(--gold)}
+.copy-actions{display:flex;gap:8px}
+.copy-btn{background:transparent;border:1px solid var(--border);border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;color:var(--gold);cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s}
+.copy-btn:hover{background:var(--gold-dim)}
+.regen-btn{background:transparent;border:1px solid var(--border);border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s}
+.regen-btn:hover{color:var(--text)}
+
+/* Loading */
+.loading-overlay{display:none;text-align:center;padding:48px 24px}
+.loading-overlay.visible{display:block}
+.loading-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-style:italic;color:var(--muted);margin-bottom:20px}
+.loading-dots{display:flex;justify-content:center;gap:10px}
+.ldot{width:10px;height:10px;border-radius:50%;background:var(--gold);animation:lp 1.4s ease-in-out infinite}
+.ldot:nth-child(2){animation-delay:0.2s}
+.ldot:nth-child(3){animation-delay:0.4s}
+@keyframes lp{0%,80%,100%{opacity:0.2;transform:scale(0.8)}40%{opacity:1;transform:scale(1)}}
+
+.back-btn{background:transparent;border:1px solid var(--border);border-radius:10px;padding:10px 20px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;font-family:'Inter',sans-serif;margin:0 20px 16px;transition:all 0.2s}
+.back-btn:hover{color:var(--text)}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="agency-label">NG Intelligence Agency</div>
+  <h1 class="page-title">Brand <em>Copy Studio</em></h1>
+  <div class="title-line"></div>
+  <p class="page-desc">Train the AI on your brand voice. Generate TikTok hooks, Instagram captions, Facebook ads, scripts and product descriptions that sound exactly like you.</p>
+</div>
+
+<!-- Stepper -->
+<div class="stepper">
+  <div class="step active" id="s1" onclick="goStep(1)">
+    <div class="step-num">1</div>
+    <div class="step-label">Brand Profile</div>
+  </div>
+  <div class="step-line"></div>
+  <div class="step" id="s2" onclick="goStep(2)">
+    <div class="step-num">2</div>
+    <div class="step-label">Train Voice</div>
+  </div>
+  <div class="step-line"></div>
+  <div class="step" id="s3" onclick="goStep(3)">
+    <div class="step-num">3</div>
+    <div class="step-label">Generate</div>
+  </div>
+  <div class="step-line"></div>
+  <div class="step" id="s4" onclick="goStep(4)">
+    <div class="step-num">4</div>
+    <div class="step-label">Results</div>
+  </div>
+</div>
+
+<!-- STEP 1: Brand Profile -->
+<div class="step-panel active" id="panel1">
+  <div class="form-section">
+    <div class="section-label">Brand Identity</div>
+    <div class="field-group">
+      <div class="field-label">Brand Name <span class="required">*</span></div>
+      <input class="field-input" id="brandName" type="text" placeholder="e.g. Glow Lab, FitFuel, Nova Skin"/>
+    </div>
+    <div class="two-col">
+      <div class="field-group" style="margin:0">
+        <div class="field-label">Industry / Niche <span class="required">*</span></div>
+        <select class="field-select" id="industry">
+          <option value="">Select industry</option>
+          <option>Beauty & Skincare</option>
+          <option>Fitness & Supplements</option>
+          <option>Food & Nutrition</option>
+          <option>Fashion & Clothing</option>
+          <option>Hair Care</option>
+          <option>Health & Wellness</option>
+          <option>Pet Products</option>
+          <option>Home & Lifestyle</option>
+          <option>Baby & Kids</option>
+          <option>Mental Wellness</option>
+          <option>Technology</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field-group" style="margin:0">
+        <div class="field-label">Price Point</div>
+        <select class="field-select" id="pricePoint">
+          <option value="">Select price range</option>
+          <option>Budget — Under €15</option>
+          <option>Mid-range — €15–€50</option>
+          <option>Premium — €50–€150</option>
+          <option>Luxury — €150+</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-group" style="margin-top:18px">
+      <div class="field-label">Target Audience <span class="required">*</span></div>
+      <input class="field-input" id="targetAudience" type="text" placeholder="e.g. Women 25–35, fitness-obsessed, follow wellness influencers"/>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Product Being Promoted <span class="required">*</span></div>
+      <input class="field-input" id="product" type="text" placeholder="e.g. Collagen face serum, protein powder, luxury candle"/>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Key Product Benefits</div>
+      <input class="field-input" id="benefits" type="text" placeholder="e.g. Reduces wrinkles in 14 days, natural ingredients, cruelty-free"/>
+    </div>
+    <div class="field-group" style="margin-bottom:0">
+      <div class="field-label">Brand Tone <span class="required">*</span> (Select all that apply)</div>
+      <div class="tone-pills">
+        <button class="tone-pill" onclick="togglePill(this)">Luxury & Aspirational</button>
+        <button class="tone-pill" onclick="togglePill(this)">Warm & Relatable</button>
+        <button class="tone-pill" onclick="togglePill(this)">Bold & Energetic</button>
+        <button class="tone-pill" onclick="togglePill(this)">Clean & Minimal</button>
+        <button class="tone-pill" onclick="togglePill(this)">Playful & Fun</button>
+        <button class="tone-pill" onclick="togglePill(this)">Professional & Expert</button>
+        <button class="tone-pill" onclick="togglePill(this)">Edgy & Disruptive</button>
+        <button class="tone-pill" onclick="togglePill(this)">Soft & Feminine</button>
+        <button class="tone-pill" onclick="togglePill(this)">Authentic & Raw</button>
+        <button class="tone-pill" onclick="togglePill(this)">Cinematic & Dramatic</button>
+      </div>
+    </div>
+  </div>
+  <button class="continue-btn" onclick="goStep(2)">Continue → Train Brand Voice →</button>
+</div>
+
+<!-- STEP 2: Train Voice -->
+<div class="step-panel" id="panel2">
+  <div class="form-section">
+    <div class="section-label">Train Your Brand Voice</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;line-height:1.6">Paste examples of your existing copy — captions, ads, emails, product descriptions. The more you give, the more accurately the AI will match your voice.</p>
+    <div class="example-box">
+      <div class="example-label">Example 1 — Best performing post or ad</div>
+      <textarea class="example-textarea" id="ex1" placeholder="Paste your best caption, ad copy or product description here..."></textarea>
+    </div>
+    <div class="example-box">
+      <div class="example-label">Example 2 — Another piece of your copy</div>
+      <textarea class="example-textarea" id="ex2" placeholder="Another example of your brand voice..."></textarea>
+    </div>
+    <div class="example-box">
+      <div class="example-label">Example 3 — Optional extra example</div>
+      <textarea class="example-textarea" id="ex3" placeholder="Optional — add a third example for best results..."></textarea>
+    </div>
+    <div class="field-group" style="margin-bottom:0">
+      <div class="field-label">Phrases or Words You Always Use</div>
+      <input class="field-input" id="phrases" type="text" placeholder="e.g. 'glow up', 'science-backed', 'your skin deserves better'"/>
+    </div>
+  </div>
+  <button class="back-btn" onclick="goStep(1)">← Back</button>
+  <button class="continue-btn" onclick="goStep(3)">Continue → Choose What to Generate →</button>
+</div>
+
+<!-- STEP 3: Generate -->
+<div class="step-panel" id="panel3">
+  <div class="form-section">
+    <div class="section-label">What Do You Want to Generate?</div>
+    <div class="generate-type-grid">
+      <div class="gen-type-card active" onclick="selectGenType(this)">
+        <div class="gen-type-icon">🎵</div>
+        <div class="gen-type-name">TikTok Hook</div>
+        <div class="gen-type-desc">Scroll-stopping opening lines</div>
+      </div>
+      <div class="gen-type-card" onclick="selectGenType(this)">
+        <div class="gen-type-icon">📸</div>
+        <div class="gen-type-name">Instagram Caption</div>
+        <div class="gen-type-desc">Engaging post captions</div>
+      </div>
+      <div class="gen-type-card" onclick="selectGenType(this)">
+        <div class="gen-type-icon">💰</div>
+        <div class="gen-type-name">Facebook Ad</div>
+        <div class="gen-type-desc">High-converting ad copy</div>
+      </div>
+      <div class="gen-type-card" onclick="selectGenType(this)">
+        <div class="gen-type-icon">🎬</div>
+        <div class="gen-type-name">Video Script</div>
+        <div class="gen-type-desc">UGC & promotional scripts</div>
+      </div>
+      <div class="gen-type-card" onclick="selectGenType(this)">
+        <div class="gen-type-icon">📦</div>
+        <div class="gen-type-name">Product Description</div>
+        <div class="gen-type-desc">Sales page & listing copy</div>
+      </div>
+      <div class="gen-type-card" onclick="selectGenType(this)">
+        <div class="gen-type-icon">✉️</div>
+        <div class="gen-type-name">Email Subject Line</div>
+        <div class="gen-type-desc">High open rate subjects</div>
+      </div>
+    </div>
+    <div class="field-group">
+      <div class="field-label">Specific Instructions (Optional)</div>
+      <input class="field-input" id="instructions" type="text" placeholder="e.g. focus on the before/after, mention the sale price €29, use a question hook"/>
+    </div>
+    <div class="field-group" style="margin-bottom:0">
+      <div class="field-label">How Many Variations?</div>
+      <select class="field-select" id="variations">
+        <option value="3">3 variations</option>
+        <option value="5">5 variations</option>
+        <option value="10">10 variations</option>
+      </select>
+    </div>
+  </div>
+  <button class="back-btn" onclick="goStep(2)">← Back</button>
+  <button class="continue-btn" onclick="generateCopy()">✦ Generate Brand Copy →</button>
+</div>
+
+<!-- Loading -->
+<div class="loading-overlay" id="loading">
+  <div class="loading-title">Training your brand voice...</div>
+  <div class="loading-dots">
+    <div class="ldot"></div><div class="ldot"></div><div class="ldot"></div>
+  </div>
+</div>
+
+<!-- STEP 4: Results -->
+<div class="step-panel" id="panel4">
+  <div style="margin:0 20px 20px">
+    <div class="results-intro">
+      <div class="results-title" id="resultsTitle">Your Brand Copy</div>
+      <div class="results-sub" id="resultsSub">Generated in your exact brand voice</div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-card-header">
+        <div class="copy-type" id="copyType1">TikTok Hook</div>
+        <div class="copy-platform">Variation 1</div>
+      </div>
+      <div class="copy-text" id="copyText1">Okay wait — I've been using this for 14 days and I genuinely cannot believe my skin right now. Like WHERE has this been my whole life? 😭✨</div>
+      <div class="copy-actions">
+        <button class="copy-btn" onclick="copyText('copyText1',this)">📋 Copy</button>
+        <button class="regen-btn">↺ Regenerate</button>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-card-header">
+        <div class="copy-type" id="copyType2">TikTok Hook</div>
+        <div class="copy-platform">Variation 2</div>
+      </div>
+      <div class="copy-text" id="copyText2">POV: You finally found the product that actually delivers on its promises. No more wasting money. No more disappointment. Just results. 🙌</div>
+      <div class="copy-actions">
+        <button class="copy-btn" onclick="copyText('copyText2',this)">📋 Copy</button>
+        <button class="regen-btn">↺ Regenerate</button>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-card-header">
+        <div class="copy-type" id="copyType3">TikTok Hook</div>
+        <div class="copy-platform">Variation 3</div>
+      </div>
+      <div class="copy-text" id="copyText3">The reason your skincare isn't working? You're missing this one step. I found out the hard way — so you don't have to. Let me show you. 👇</div>
+      <div class="copy-actions">
+        <button class="copy-btn" onclick="copyText('copyText3',this)">📋 Copy</button>
+        <button class="regen-btn">↺ Regenerate</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="back-btn" style="margin:0;flex:1" onclick="goStep(3)">← Adjust & Regenerate</button>
+      <button class="continue-btn" style="margin:0;flex:1" onclick="goStep(1)">✦ Start New Brand →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const copyVariations = {
+  'TikTok Hook': [
+    "Okay wait — I've been using this for 14 days and I genuinely cannot believe my skin right now. Like WHERE has this been my whole life? 😭✨",
+    "POV: You finally found the product that actually delivers on its promises. No more wasting money. No more disappointment. Just results. 🙌",
+    "The reason your skincare isn't working? You're missing this one step. I found out the hard way — so you don't have to. Let me show you. 👇",
+    "Stop scrolling. I need to talk about what happened to my skin after just two weeks of using this. I'm actually speechless. 🔥",
+    "Hot take: most skincare is just expensive water. But this? This is actually doing something. And I have receipts. 📸"
+  ],
+  'Instagram Caption': [
+    "Some things are worth the investment. Your skin is one of them. ✨\n\nAfter years of trying everything, I finally found what actually works — and it's now in stock. Link in bio to shop. 🔗",
+    "Glow season is every season, but it starts with the right foundation. 💛\n\nWe pour science into every single drop. Your skin deserves nothing less. Shop now — link in bio.",
+    "Before I tried this, I had genuinely given up on skincare. Nothing worked. Nothing stuck.\n\nThen this arrived. And everything changed. 🌟\n\nDetails in bio. ✨"
+  ],
+  'Facebook Ad': [
+    "Struggling with [skin concern]? You're not alone — and you don't have to keep trying products that don't deliver.\n\nIntroducing [Brand] — the [product type] that's changing the game for thousands of women just like you.\n\n✅ Clinically tested\n✅ Results in 14 days\n✅ Natural ingredients\n\nTry it today — 30 day money back guarantee. Shop now →",
+    "Most skincare promises big. This one delivers.\n\n[Brand] was built on one simple belief: your skin deserves better than empty promises.\n\n⭐⭐⭐⭐⭐ 4.9 stars · 2,847 reviews\n\n'The best thing I've ever put on my face' — Sarah, Dublin\n\nShop now →"
+  ],
+  'Video Script': [
+    "[HOOK — 0-3 seconds]\nI need to show you something. Look at my skin right now versus two weeks ago.\n\n[MIDDLE — 3-20 seconds]\nI started using [Product] and honestly I was sceptical. I've tried everything. But after day 3 I noticed something different. By day 14? My friends were asking what I was doing differently.\n\n[CTA — Final 5 seconds]\nLink is in my bio. They're running a sale right now and honestly I'd grab it while you can.",
+    "[HOOK]\nThis is your sign to stop settling for skincare that does nothing.\n\n[MIDDLE]\n[Product] uses [key ingredient] which is clinically proven to [benefit]. I've been using it morning and night and the difference is genuinely unreal.\n\n[CTA]\nGo check them out — link in bio. You won't regret it."
+  ],
+  'Product Description': [
+    "Some products promise. This one delivers.\n\n[Product Name] is formulated with [key ingredients] to [main benefit] — visibly, noticeably, in just 14 days.\n\nWe don't do fillers. We don't do shortcuts. Just science-backed ingredients your skin actually needs.\n\n→ [Benefit 1]\n→ [Benefit 2]\n→ [Benefit 3]\n\nCruelty-free. Dermatologist tested. Made for real results.",
+    "Your skin is constantly working. Give it something worth working with.\n\n[Product Name] was created for those who've tried everything and want something that actually, genuinely works.\n\nIngredients you can trust. Results you can see. A formula built on science, not marketing."
+  ],
+  'Email Subject Line': [
+    "Your skin will thank you for this 👀",
+    "We need to talk about your skincare routine",
+    "This is why nothing has worked for you (until now)",
+    "14 days. Real results. We have proof.",
+    "The product 4,200 women are obsessed with right now"
+  ]
+};
+
+let selectedGenType = 'TikTok Hook';
+let brandData = {};
+
+function goStep(n){
+  document.querySelectorAll('.step-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.step').forEach((s,i)=>{
+    s.classList.remove('active','done');
+    if(i+1 < n) s.classList.add('done');
+    if(i+1 === n) s.classList.add('active');
+  });
+  document.getElementById('panel'+n).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function togglePill(el){el.classList.toggle('active')}
+
+function selectGenType(el){
+  document.querySelectorAll('.gen-type-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  selectedGenType = el.querySelector('.gen-type-name').textContent;
+}
+
+async function generateCopy(){
+  const brand = document.getElementById('brandName').value.trim();
+  document.getElementById('loading').classList.add('visible');
+  document.getElementById('panel3').style.display='none';
+
+  try {
+    const tones = Array.from(document.querySelectorAll('.tone-pill.active')).map(p => p.textContent);
+    const examples = [
+      document.getElementById('ex1').value,
+      document.getElementById('ex2').value,
+      document.getElementById('ex3').value
+    ].filter(e => e.trim());
+
+    const res = await fetch('/.netlify/functions/brandcopy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        brandName: brand,
+        industry: document.getElementById('industry').value,
+        pricePoint: document.getElementById('pricePoint').value,
+        audience: document.getElementById('targetAudience').value,
+        product: document.getElementById('product').value,
+        benefits: document.getElementById('benefits').value,
+        tones,
+        examples,
+        phrases: document.getElementById('phrases').value,
+        copyType: selectedGenType,
+        instructions: document.getElementById('instructions').value
+      })
+    });
+
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Generation failed');
+
+    document.getElementById('loading').classList.remove('visible');
+    document.getElementById('panel3').style.display='';
+
+    data.copies.forEach((c, i) => {
+      const n = i + 1;
+      document.getElementById('copyType'+n).textContent = selectedGenType;
+      document.getElementById('copyText'+n).textContent = c.text;
+    });
+
+    document.getElementById('resultsTitle').textContent = selectedGenType + ' Copy';
+    document.getElementById('resultsSub').textContent = 'Generated in your brand voice for ' + (brand||'your brand');
+    goStep(4);
+
+  } catch(err) {
+    document.getElementById('loading').classList.remove('visible');
+    document.getElementById('panel3').style.display='';
+    alert('Error: ' + err.message);
+  }
+}
+
+function copyText(id, btn){
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent = '✓ Copied!';
+    setTimeout(()=>btn.textContent='📋 Copy', 2000);
+  });
+}
+</script>
+</body>
+</html>
